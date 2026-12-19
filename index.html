@@ -4,74 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PayNudge – Get paid on time, without the awkward emails</title>
-<meta name="description" content="PayNudge sends polite, automatic reminders for your late invoices. Works with any invoicing tool.">
+<meta name="description" content="PayNudge sends polite, automatic reminders for your late invoices. Works with any invoicing tool. Join the waitlist.">
+<meta property="og:title" content="PayNudge – Stop chasing late invoices">
+<meta property="og:description" content="Polite, automatic payment reminders for freelancers. Join the waitlist.">
+<meta property="og:type" content="website">
 <style>
-  :root { --ink:#14213d; --accent:#2a9d8f; --bg:#f8f9fb; }
+  :root { --ink:#14213d; --muted:#5b6578; --accent:#2a9d8f; --accent-d:#21867a; --bg:#f8f9fb; --card:#fff; --line:#e3e7ee; }
   * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:680px; margin:0 auto; padding:64px 20px; }
-  h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.15; margin:0 0 16px; }
-  .sub { font-size:1.2rem; margin:0 0 32px; }
-  form { display:flex; gap:8px; flex-wrap:wrap; }
-  input[type=email] { flex:1 1 220px; padding:14px; font-size:1rem; border:1px solid #c5ccd6; border-radius:8px; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+  .logo { font-weight:800; font-size:1.25rem; letter-spacing:-.02em; }
+  .logo span { color:var(--accent); }
+  nav a.cta { color:var(--accent-d); font-weight:600; text-decoration:none; }
+  .hero { text-align:center; padding:56px 0 64px; }
+  .badge { display:inline-block; font-size:.85rem; font-weight:600; color:var(--accent-d); background:#e3f4f1; padding:4px 12px; border-radius:99px; margin-bottom:20px; }
+  h1 { font-size:clamp(2.2rem,6vw,3.6rem); line-height:1.1; letter-spacing:-.03em; margin:0 auto 18px; max-width:760px; }
+  .sub { font-size:1.2rem; color:var(--muted); max-width:600px; margin:0 auto 32px; }
+  form.wl { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:480px; margin:0 auto; }
+  form.wl input { flex:1 1 220px; padding:14px; font-size:1rem; border:1px solid #c5ccd6; border-radius:8px; }
+  form.wl input:focus { outline:2px solid var(--accent); border-color:transparent; }
   button { padding:14px 22px; font-size:1rem; font-weight:600; color:#fff; background:var(--accent); border:0; border-radius:8px; cursor:pointer; }
+  button:hover { background:var(--accent-d); }
   button:disabled { opacity:.6; cursor:default; }
-  #msg { min-height:1.6em; margin-top:10px; }
-  ul { padding-left:20px; }
-  h2 { margin-top:48px; }
-  footer { margin-top:64px; font-size:.85rem; color:#667; }
+  .msg { min-height:1.6em; margin-top:10px; font-weight:500; }
+  .note { font-size:.85rem; color:var(--muted); margin-top:8px; }
+  section { padding:56px 0; }
+  h2 { font-size:clamp(1.6rem,4vw,2.2rem); letter-spacing:-.02em; margin:0 0 12px; text-align:center; }
+  .lead { text-align:center; color:var(--muted); max-width:600px; margin:0 auto 36px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; }
+  .card h3 { margin:0 0 8px; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); }
+  .num { display:inline-grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; margin-bottom:12px; }
+  .example { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; max-width:640px; margin:0 auto; }
+  .example small { color:var(--muted); display:block; margin-bottom:10px; }
+  .mail { border-left:3px solid var(--accent); padding-left:14px; margin:12px 0; }
+  .price { max-width:420px; margin:0 auto; text-align:center; }
+  .price .amt { font-size:2.6rem; font-weight:800; letter-spacing:-.03em; }
+  .price ul { text-align:left; padding-left:20px; color:var(--muted); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; max-width:720px; margin-left:auto; margin-right:auto; }
+  summary { font-weight:600; cursor:pointer; }
+  details p { color:var(--muted); margin:10px 0 0; }
+  .final { text-align:center; background:var(--ink); color:#fff; border-radius:16px; padding:48px 20px; margin-bottom:48px; }
+  .final h2 { color:#fff; }
+  .final .lead { color:#c9d1e0; }
+  .final .note { color:#c9d1e0; }
+  footer { text-align:center; font-size:.85rem; color:var(--muted); padding:0 0 40px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Stop chasing late invoices.</h1>
-  <p class="sub">PayNudge sends polite, then firmer, reminder emails automatically, so you get paid without the awkward follow-ups.</p>
+<div class="wrap">
+  <nav>
+    <div class="logo">Pay<span>Nudge</span></div>
+    <a class="cta" href="#join">Join waitlist</a>
+  </nav>
 
-  <form id="f">
-    <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
-    <button type="submit">Join the waitlist</button>
-  </form>
-  <div id="msg" role="status"></div>
+  <header class="hero">
+    <span class="badge">Coming soon · Free to join the waitlist</span>
+    <h1>Stop chasing late invoices.</h1>
+    <p class="sub">PayNudge sends polite, then firmer, reminder emails automatically, so you get paid on time without the awkward follow-ups.</p>
+    <form class="wl">
+      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+      <button type="submit">Join the waitlist</button>
+    </form>
+    <div class="msg" role="status"></div>
+    <div class="note">No spam. One email when we launch.</div>
+  </header>
 
-  <h2>How it works</h2>
-  <ul>
-    <li>Add an invoice or connect Stripe.</li>
-    <li>Pick a reminder schedule, or use ours.</li>
-    <li>PayNudge emails your client until it's paid, then stops.</li>
-  </ul>
+  <section>
+    <h2>Chasing payments is a job nobody signed up for</h2>
+    <p class="lead">You did the work. Now you're writing "just checking in!" emails and hoping the money shows up. It's awkward, it eats your time, and it's easy to forget.</p>
+    <div class="grid">
+      <div class="card"><h3>It's awkward</h3><p>You don't want to sound pushy with a client you'd like to work with again.</p></div>
+      <div class="card"><h3>It's easy to forget</h3><p>One missed follow-up can turn a 30-day invoice into a 90-day one.</p></div>
+      <div class="card"><h3>It's unpaid work</h3><p>Every minute spent chasing money is a minute you can't bill for.</p></div>
+    </div>
+  </section>
 
-  <h2>Why PayNudge</h2>
-  <ul>
-    <li>Works with whatever invoicing tool you already use.</li>
-    <li>Friendly tone templates that keep the client relationship intact.</li>
-    <li>Simple flat price. No full accounting suite you don't need.</li>
-  </ul>
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">Set it up once. PayNudge does the chasing.</p>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Add your invoices</h3><p>Paste them in or connect Stripe. Works alongside whatever invoicing tool you already use.</p></div>
+      <div class="card"><div class="num">2</div><h3>Pick a schedule</h3><p>Use our default reminder timeline, or choose when and how firmly each nudge goes out.</p></div>
+      <div class="card"><div class="num">3</div><h3>Get paid</h3><p>Reminders go to your client until the invoice is paid. Then they stop automatically.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reminders that keep the relationship</h2>
+    <p class="lead">A friendly tone first. Firmer only if it's needed.</p>
+    <div class="example">
+      <small>Example reminder, 3 days after the due date</small>
+      <div class="mail">
+        <strong>Subject: Quick reminder – Invoice #1042</strong>
+        <p>Hi Sam, just a friendly nudge that invoice #1042 for $1,200 was due on the 3rd. If it's already on its way, please ignore this. Otherwise you can pay it here: [link]. Thanks!</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Simple pricing, planned</h2>
+    <p class="lead">Waitlist members get first access and an early-bird price.</p>
+    <div class="card price">
+      <div class="amt">~$9<span style="font-size:1rem;font-weight:500">/month</span></div>
+      <p class="note">Planned price. Final pricing is decided at launch.</p>
+      <ul>
+        <li>Automatic reminder schedules</li>
+        <li>Friendly and firm email templates</li>
+        <li>Works with any invoicing tool</li>
+        <li>Cancel anytime</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>When does it launch?</summary><p>We're validating interest first. Join the waitlist and you'll get one email when it opens.</p></details>
+    <details><summary>Do I need to switch invoicing tools?</summary><p>No. PayNudge is built to sit alongside the tool you already use.</p></details>
+    <details><summary>Will my clients know it's automated?</summary><p>Reminders are written to read like a personal, polite note from you.</p></details>
+    <details><summary>Is the waitlist free?</summary><p>Yes. Joining costs nothing and there's no obligation to buy.</p></details>
+  </section>
+
+  <div class="final" id="join">
+    <h2>Get paid without the awkward emails</h2>
+    <p class="lead">Join the waitlist and be first in line.</p>
+    <form class="wl">
+      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+      <button type="submit">Join the waitlist</button>
+    </form>
+    <div class="msg" role="status"></div>
+    <div class="note">No spam. One email when we launch.</div>
+  </div>
 
   <footer>&copy; PayNudge</footer>
-</main>
+</div>
 
 <script>
-  // Create a free form at formspree.io and paste its endpoint here.
   const FORM_URL = "https://formspree.io/f/myejdqvv";
 
-  const f = document.getElementById("f"), msg = document.getElementById("msg");
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const btn = f.querySelector("button");
-    btn.disabled = true;
-    try {
-      const r = await fetch(FORM_URL, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(f)
-      });
-      if (!r.ok) throw new Error(r.status);
-      msg.textContent = "You're on the list. We'll email you at launch.";
-      f.reset();
-    } catch {
-      msg.textContent = "Something went wrong. Please try again.";
-      btn.disabled = false;
-    }
+  document.querySelectorAll("form.wl").forEach(f => {
+    const msg = f.nextElementSibling;
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = f.querySelector("button");
+      btn.disabled = true;
+      try {
+        const r = await fetch(FORM_URL, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(f)
+        });
+        if (!r.ok) throw new Error(r.status);
+        msg.textContent = "You're on the list. We'll email you at launch.";
+        f.reset();
+      } catch {
+        msg.textContent = "Something went wrong. Please try again.";
+        btn.disabled = false;
+      }
+    });
   });
 </script>
 </body>
