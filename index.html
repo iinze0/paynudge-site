@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayNudge – Get paid on time, without the awkward emails</title>
+<meta name="description" content="PayNudge sends polite, automatic reminders for your late invoices. Works with any invoicing tool.">
+<style>
+  :root { --ink:#14213d; --accent:#2a9d8f; --bg:#f8f9fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:680px; margin:0 auto; padding:64px 20px; }
+  h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.15; margin:0 0 16px; }
+  .sub { font-size:1.2rem; margin:0 0 32px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input[type=email] { flex:1 1 220px; padding:14px; font-size:1rem; border:1px solid #c5ccd6; border-radius:8px; }
+  button { padding:14px 22px; font-size:1rem; font-weight:600; color:#fff; background:var(--accent); border:0; border-radius:8px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  #msg { min-height:1.6em; margin-top:10px; }
+  ul { padding-left:20px; }
+  h2 { margin-top:48px; }
+  footer { margin-top:64px; font-size:.85rem; color:#667; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stop chasing late invoices.</h1>
+  <p class="sub">PayNudge sends polite, then firmer, reminder emails automatically, so you get paid without the awkward follow-ups.</p>
+
+  <form id="f">
+    <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+    <button type="submit">Join the waitlist</button>
+  </form>
+  <div id="msg" role="status"></div>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Add an invoice or connect Stripe.</li>
+    <li>Pick a reminder schedule, or use ours.</li>
+    <li>PayNudge emails your client until it's paid, then stops.</li>
+  </ul>
+
+  <h2>Why PayNudge</h2>
+  <ul>
+    <li>Works with whatever invoicing tool you already use.</li>
+    <li>Friendly tone templates that keep the client relationship intact.</li>
+    <li>Simple flat price. No full accounting suite you don't need.</li>
+  </ul>
+
+  <footer>&copy; PayNudge</footer>
+</main>
+
+<script>
+  // Create a free form at formspree.io and paste its endpoint here.
+  const FORM_URL = "https://formspree.io/f/YOUR_FORM_ID";
+
+  const f = document.getElementById("f"), msg = document.getElementById("msg");
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = f.querySelector("button");
+    btn.disabled = true;
+    try {
+      const r = await fetch(FORM_URL, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(f)
+      });
+      if (!r.ok) throw new Error(r.status);
+      msg.textContent = "You're on the list. We'll email you at launch.";
+      f.reset();
+    } catch {
+      msg.textContent = "Something went wrong. Please try again.";
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
